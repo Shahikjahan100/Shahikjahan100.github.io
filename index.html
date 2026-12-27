@@ -113,7 +113,8 @@ section{position:relative}
   100%{clip-path:inset(0);transform:none;filter:none}}
 .counter{font-family:var(--mono);font-size:12px;color:var(--dust);justify-self:end;text-align:right;line-height:1.9}
 .counter strong{display:block;font-family:var(--f);font-weight:200;font-size:clamp(64px,8vw,140px);line-height:.9;letter-spacing:-.04em;color:var(--champ);font-variation-settings:"wdth" 70}
-.counter .brand{color:var(--bone);font-family:var(--f);font-size:15px;min-height:1.6em}
+.counter .brand{color:var(--bone);font-family:var(--f);font-size:15px;min-height:1.6em;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px}
+.counter .brand img{width:30px;height:30px;border-radius:8px}
 
 /* scale sentence */
 .scale{padding:clamp(100px,18vh,200px) var(--gut) clamp(60px,10vh,120px)}
@@ -160,7 +161,7 @@ section{position:relative}
 
 /* timeline */
 .path{padding:clamp(100px,16vh,180px) var(--gut) 40px}
-.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);border-top:1px solid var(--line);position:relative}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px);border-top:1px solid var(--line);position:relative}
 .tl::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:var(--p,0%);background:var(--champ)}
 .tl-i{padding-top:26px;position:relative}
 .tl-i::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--champ)}
@@ -249,7 +250,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
     </nav>
   </div>
 </header>
-<div class="hud hud-bl" aria-hidden="true"><span id="clock">Dera Ghazi Khan, PK</span></div>
+<div class="hud hud-bl" aria-hidden="true"><span id="clock">Islamabad, PK</span></div>
 <div class="hud hud-br"><button class="sound" id="soundBtn" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="soundLbl">Sound off</span></button></div>
 
 <main id="top">
@@ -275,7 +276,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
         <article class="step" data-step="1">
           <div class="step-n">2 of 3</div>
           <h3>A different brand for every client</h3>
-          <p>Each client gets their own app, with its own name, icon, colours and content, built from the same core. Keep scrolling: these are the real apps.</p>
+          <p>Each client gets their own app, with its own name, icon, colours and content, built from the same core. Keep scrolling: every screen here is from a live app in the stores.</p>
         </article>
         <article class="step" data-step="2">
           <div class="step-n">3 of 3</div>
@@ -290,7 +291,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
 
       <div class="counter" aria-live="polite">
         <strong id="cnt">01</strong>
-        <div>of <span id="total">25</span> apps</div>
+        <div>of <span id="total">22</span> apps shown</div>
         <div class="brand" id="brandName">DYO Courses</div>
       </div>
     </div>
@@ -320,26 +321,32 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
   <section class="path" id="path" aria-label="Experience">
     <div class="sec-h">
       <h2>Where I work</h2>
-      <p>I'm 25, based in Pakistan, and I work with teams in the US, Europe and Israel. I hold two engineering roles while starting my own studio.</p>
+      <p>I'm 25 and based in Islamabad, Pakistan. I work remotely with teams in Israel and the US, and on site for a public water utility.</p>
     </div>
     <div class="tl" id="tl">
       <div class="tl-i">
-        <div class="when">2024 to now</div>
+        <div class="when">Nov 2024 to now</div>
         <h3>DYO App</h3>
-        <div class="role">Primary Flutter and SaaS developer</div>
-        <p>Architect of the white-label platform. Web admin panel in four languages, UGC moderation for Apple guideline 1.2, WooCommerce to Firebase migration, Bunny.net, Vimeo and YouTube playback.</p>
+        <div class="role">Flutter and SaaS engineer, remote (Israel)</div>
+        <p>Sole engineer on dyo_framework, about 66,000 lines of Dart. Cut app cold start from 68 seconds to 13. Built RevenueCat subscriptions, video progress across four players, deep links, and fixes for Apple review rejections.</p>
+      </div>
+      <div class="tl-i">
+        <div class="when">May to Sep 2025</div>
+        <h3>Maderedi</h3>
+        <div class="role">Full-stack engineer, contract (USA)</div>
+        <p>Built Ready2Post, where creators get feedback before posting to Instagram or TikTok, on Node.js and AWS S3. Delivered the company website and lead APIs.</p>
+      </div>
+      <div class="tl-i">
+        <div class="when">Nov 2025 to May 2026</div>
+        <h3>Aurelius</h3>
+        <div class="role">Full-stack engineer, contract</div>
+        <p>A social productivity and coaching app with journaling, habits and challenges, a Flutter web admin panel, and an alarm you can only dismiss by finishing a challenge.</p>
       </div>
       <div class="tl-i">
         <div class="when">May 2026 to now</div>
         <h3>WASA Rajanpur</h3>
-        <div class="role">Software engineer</div>
+        <div class="role">Software engineer, on site</div>
         <p>GIS web apps on the MERN stack. Designed the billing database for 8,000+ consumers from scratch, and run the servers and the whole system.</p>
-      </div>
-      <div class="tl-i">
-        <div class="when">2026</div>
-        <h3>Northlane Software</h3>
-        <div class="role">Founder</div>
-        <p>My own software studio, building products for clients in the US, Europe and Australia. Software, aimed true.</p>
       </div>
     </div>
   </section>
@@ -348,16 +355,16 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
   <section class="stack" aria-label="Tools">
     <div class="sec-h"><h2>Tools</h2><p>What I reach for, grouped by where it runs.</p></div>
     <div class="stack-grid">
-      <div><h3>Mobile</h3><p>Flutter, Dart<br>Kotlin, Swift<br>RevenueCat<br>Codemagic</p></div>
-      <div><h3>Backend</h3><p>Firebase, Cloud Functions<br>Node.js, Express<br>TypeScript<br>MongoDB</p></div>
-      <div><h3>Web</h3><p>React<br>Flutter web<br>GIS mapping<br>HTML, CSS</p></div>
-      <div><h3>AI and ops</h3><p>Python, TensorFlow<br>OpenCV<br>Docker, Linux<br>Jenkins, GitHub Actions</p></div>
+      <div><h3>Mobile</h3><p>Flutter, Dart<br>GetX, BLoC, Provider<br>Kotlin services<br>RevenueCat, StoreKit</p></div>
+      <div><h3>Backend</h3><p>Firebase, Cloud Functions<br>Node.js, Express<br>MongoDB, REST APIs<br>AWS S3, Stripe</p></div>
+      <div><h3>Web</h3><p>React<br>Flutter web<br>GIS mapping<br>i18n and RTL layouts</p></div>
+      <div><h3>Release and AI</h3><p>Codemagic, iOS signing<br>Sentry, GitHub Actions<br>Python, TensorFlow<br>OpenCV</p></div>
     </div>
   </section>
 
   <!-- contact -->
   <section class="contact" id="contact" aria-label="Contact">
-    <p class="ask">I'm open to remote Flutter, full-stack and SaaS roles, and to building products with new clients.</p>
+    <p class="ask">I'm open to remote Flutter, full-stack and SaaS roles, and to on-site roles in Pakistan.</p>
     <button class="mail" id="mail" aria-describedby="copied">shahikjahan100@gmail.com</button>
     <div class="copied" id="copied" role="status"></div>
     <div class="links">
@@ -380,30 +387,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P = 'https://play-lh.googleusercontent.com/';
 
 /* ---------- data ---------- */
-const APPS = [
- ["DYO Courses","pWIJPAYH0OgNS6CSQExT42ZfBqFhiVq5HTMpmKjUV_syqETOJOicEZP4Le0GcFHOYI18o_XkCMG9dUPGEfeHULc"],
- ["שחף נכסים","pcsb/AEecphbIr13nDqBsWq3UxNHDRFBEMbs0sFHz4WAbcpEuwDoKC5qgUcN_qi7pov8KVxq07sGfKRpLg8Ztk0hSc6Ln9O13NxeFFy4"],
- ["DJ Sagivs","pcsb/AEecphbH8DmmIOTMmTYRWu514HAya7BiyjEwb6jLlsG4xHcgnxr9Y2IF1uknbXHdR2oC0K6nyw1I4LUTr_q6eOEj8fKlU1Dli9Q"],
- ["העסק החכם","UBxQOczsdXfDRvA7rXz8iHHgD7GfjxWEGTHo32aFHWtGGjJH1hKbcJk4B75BA6TjEVvDULtAoORuTvZpeatGew"],
- ["Do The Math","pcsb/AEecphbnTlq6CSV8hfEKxva0x2ww7eMh_SXDXu5arstqusUgKz7vB88sT6xmhAlhF1-CNv26VwVnSRXF0SFbGM1sjElrHZHC2FJH"],
- ["נשמת חיים","gnTA0Hw66VAsXAeZj3HQrDqCtlb6MMfPQkNlcq-rfO0qaB6mTgVi146gTjcmG1qhXoOaWL88gur_oK0_KYJWJQ"],
- ["One Heart","Aopg8mdcCZPPQ0uonJxe4tl6tBKuI-Ei5rbLLoT1uJQxrtrv0VGlE6G0DeUmCkTTeXCSvWeDar3nsXvGaYaU5ZM"],
- ["קהילה לומדת","vRyAm0IdINM4dVHWErBPKpe_KkpNF9XcLY5-SvAfA76vEt7UErc3IthUSaZ0dq4MQXuowDOc0Xj5L_RX_juiqQ"],
- ["סער בר-און","SO2a-b5Gp9mevTMQOj9pJgVduCa69tBJBudwwiXoYfRHpvTsEgQWSxYgs883AMENf5U2UsZS46GpmR2olR3XJO4"],
- ["דרך הבטן","F56C5egNpG6euizZPM_xFaDKhpkAtnWf9EWI9OUso7AS7vUN86F7w-qFZ1_mXxIgvt8u9jZv8P_TlcwdKjj4-g"],
- ["Aliza Goldberg","0Es9c-ozyUJA8WrwfZqKmvh0uiUPvcRO2YhhvttM9ipo7Afv-vvzZveGk-5BncTV6l2YIWh7jvpV4q7GjzDvbQ"],
- ["קורסילנד","9oDgCm21JV9Qawl1SVTW_b0OMJwXro12isdHcUeo_HeZxFQk7MyGxPyvpWJO3-aNJT0Z1kjsGIgWQlnlbRFKOg"],
- ["רואי גרין","q4NBayil3dDFmZDtmTJbNceTzqbRUTAapa9xa7CcR8GFU9ywEVJTs-yVOpK4x2uJTiSQrH2gSRWCfM1pZ6jrnko"],
- ["אהלא וסהלא","8uBicQLxPrGC-Od9e84-2oz_Y3DvIJFyKUMJe61nWPi9iS6OGUCtOiZBPgAfVjwytEpTw_eTmxgyHQIHR5Wp-Qk"],
- ["DBT Academy","06n9QcNIJo138POm5xSyZco1ezicQBR3MB_6SNueDAe6Ss264tusLI_R6nOTx5W8MTCcegp0kI0o2t1HXc71SQ"],
- ["סטודיו שני","dES_MUhojljsmnKE1rikuAhN-EEJfyZwaOdIlGppsWXqy8Hc3mBZIJfdNUNOTS5I_7ijZA7W94YF8fw9L93D"],
- ["הכריש הורוד","i19GoCCj9oVfFR35rPjoXsmu-tDFCd0Bq_EC5es5KPV3LC0dsXNDIJxLDUkB-eUIA0eqqsUPA8BuleRftmdRJ5A"],
- ["אלפא. בוא להיות.","Ksg8IeIO0jbJJ0X_3h5eWak6FTKVTYinHSG2z3tnA5jeBfSzsXO5sBJnx4z0M-hmjcNz7rj_bqGTQ2w6GByOEko"],
- ["אילמה","w_WE2l4wcCgmFweFl7ShOCCKgJ8LvlDKXxIS89Fr-XGG5ZsTcCeQEK29fi_eY9MR80mc2Lc3Kgnlco95I1vXDg"],
- ["אשמן היום השמיני.","gMAepNPt1Jqx-BExIIHaZ3tW4f3r3GVM2OfnrUgJ6fTqc8AQol2FytLJhIl-e5aVKlXf-fY4cxf-5q-f5DHTn3s"],
- ["הירח שבפנים","ijS_dsNKRXYE-sFMp1Zk0yo7U03QXhlZ2fbO2aUhBKSVsLkb7Svh3XtrOJ90L15YH2HkGLo9OW37vog2otMp"]
-];
-const SHOTS = ["a6RTsFiW1XLx_t49QjRkYR9xlD8UPskSt-GQWTG3ba2oknmwIW9UG42c5UJu_bBNmrlwwRORzu6IVIFcb76N","gRlTdfa47t004YMIDJxOM1rfSdsZtq_Dh-o6GzdPCLDad9Y1ElZjKWtLCPGmdWXEh-INfE_crI_PMAfXfi1gYw","dsSgawUWS3hy3_n2uyIr5oQmBo-rX8VQOETUs0Xi15C4xmg-ouneGNPhCU9ycbGMlmQjWXnrW4pQO00_KbKA5w","z_vB0xPIOCgmc9R0X0kHFUlNW82grPcOQPTaZuKTGl-_66_8udzWFwm5yBwiytYt1CH_sFlXbpaeB6HQ0_eahjI"];
+const APPS = [["DYO Courses","pWIJPAYH0OgNS6CSQExT42ZfBqFhiVq5HTMpmKjUV_syqETOJOicEZP4Le0GcFHOYI18o_XkCMG9dUPGEfeHULc",["a6RTsFiW1XLx_t49QjRkYR9xlD8UPskSt-GQWTG3ba2oknmwIW9UG42c5UJu_bBNmrlwwRORzu6IVIFcb76N","gRlTdfa47t004YMIDJxOM1rfSdsZtq_Dh-o6GzdPCLDad9Y1ElZjKWtLCPGmdWXEh-INfE_crI_PMAfXfi1gYw"]],["סער בר-און","SO2a-b5Gp9mevTMQOj9pJgVduCa69tBJBudwwiXoYfRHpvTsEgQWSxYgs883AMENf5U2UsZS46GpmR2olR3XJO4",["-NdiT2ggAWwCwxDDDa8jBYlvKjSp6xZJHOq5NhTC1GrXsWn17G_UlLuU7zsG3euGbE2oeSTuK89YjYv-AcxuJw","UwBFx_Zl-CHJjU9Ttv9vOHhzGnRTC_RFHc4Zz6r4XySEJ_YeN2I0ylzOmT6iTGuFUNHzFIe_mOPvYgnnZvV_EA"]],["DJ Sagivs","pcsb/AEecphbH8DmmIOTMmTYRWu514HAya7BiyjEwb6jLlsG4xHcgnxr9Y2IF1uknbXHdR2oC0K6nyw1I4LUTr_q6eOEj8fKlU1Dli9Q",["pcsb/AEecphYl3T44GlTnBZ9RJiIWvUAwY_RRt5b7h3SfJKa-7svlF-JvJ3CVs37VZ5P6DkR4cCfp86Q3dkjoQA1T5afIrm1HTXDEE_Y","pcsb/AEecphYrnWzVct6woLkySjozwso4FIFuxvbFLNmpBseXvJrp7w3FH-kuQRrJ5sRdu_F2eEdAKlA_c0oRUKjjNsiJumow91zmtg"]],["21d Detox Regeneration","l37reVFbvZVS-Lkg0CsiOS1AFSuyj3A5n67DtMsD16yfa-BxnsDLSLkLc35lOnzdo67Y8K3ZW8tfq22UtGvKaCk",["TFOAOCfFlfsNtrJYUC7UE9rlBSaXo_t6zk6X_s9ZB_jz9ZuVxjRvsZXfapl-lCaNmq1BvIffILvlcCMwxwToag","-v2GzzQa8-nFqOU2V5qEEUz1El9XAbLdJe0TJ0-GlZ-EwFoIJQQLSbSCOl36h269CtacVEkYmqAPgQaJCvAG"]],["דרך הבטן","F56C5egNpG6euizZPM_xFaDKhpkAtnWf9EWI9OUso7AS7vUN86F7w-qFZ1_mXxIgvt8u9jZv8P_TlcwdKjj4-g",["9a2f-KvIz3X9MicFGJPPJOi_F5kPR98Z3_9xPJsMtuXRPcw0kjaiXrN_0W7MzfOPKOzTyZebRxmJEqxVdJJ5","oAUrAIWolN-slII2qN8YPUG4dg2jU7bTepndF0n9ma-ZAllkZTbhjWb5iw5QVJ8nfN-j5GhrhhgKlLR_yYsS8ZY"]],["קהילה לומדת","vRyAm0IdINM4dVHWErBPKpe_KkpNF9XcLY5-SvAfA76vEt7UErc3IthUSaZ0dq4MQXuowDOc0Xj5L_RX_juiqQ",["_apdgQ5r57QTnA7ZPFjbRQSsz1d-oCc17hUgLxM0_GpMy_h-fMq1KBiujkrU3Ukng2Xm_kSgGoB47YU3FF1aJg","aRNcq6E5etiMTvmrw4wrq8tqgr0L6SRmhQB2LDXfkVk9Ca5YKNNQNCALpgEAOGvsqIxinv7-w0GSxG9-4meOoQ"]],["Do The Math","pcsb/AEecphbnTlq6CSV8hfEKxva0x2ww7eMh_SXDXu5arstqusUgKz7vB88sT6xmhAlhF1-CNv26VwVnSRXF0SFbGM1sjElrHZHC2FJH",["BmtR4b2k3DWphaT0LpPqlKSErA2DvCRNl5x3tub6Mt7HQQHoSqNbWEjUJ8F4teTOAMK7MdXRC4CqC0PKL3yl","dER6bzI0MKqVNu5gr9tiDvlLUhZHjLDHSIyPWbasF-JDZKaNA03CUZ8JoDRweLCAG09xA5fPcisxHhymxQ4g7RU"]],["One Heart","Aopg8mdcCZPPQ0uonJxe4tl6tBKuI-Ei5rbLLoT1uJQxrtrv0VGlE6G0DeUmCkTTeXCSvWeDar3nsXvGaYaU5ZM",["tqyt6JD0vr7kP8UO4T690PWaPrxoLKCuZyGCd-eOTUU6eKTttYoiMOhFPXkan6HHD1OhBKc2Fmv8Apmn3yPwLo8","RZx6admi8uCQC8TV5yA5i7SWzi2FpZdG0g8SX0Fg4xvlW-BD9C4-fvpml497b4-3Jo7aDuun5EJ_kFSmcrq3"]],["שחף נכסים","pcsb/AEecphbIr13nDqBsWq3UxNHDRFBEMbs0sFHz4WAbcpEuwDoKC5qgUcN_qi7pov8KVxq07sGfKRpLg8Ztk0hSc6Ln9O13NxeFFy4",["pcsb/AEecphZ4dtrFOlR5bbBq4Fs00PA_mno5Ey8fYUbl9Go9_dBfm9GSGPku3FTxJn0slwdI6s46Hfym2wxmVypXwP30OnI1h7yNVkM","pcsb/AEecphYLUIjuYpiybTuht8spDwVE1yhOUFopvvwKa7cTNJ7zSh0Xo0xiS_Jt5IXUACOpEqn2Ydv4be6Mlfq6tXRqJx6D88Xrug"]],["העסק החכם","UBxQOczsdXfDRvA7rXz8iHHgD7GfjxWEGTHo32aFHWtGGjJH1hKbcJk4B75BA6TjEVvDULtAoORuTvZpeatGew",["Ct1vLvkFOVc2DXX4ssN3_0wI0CIpulcYApwci1fAGYZWjsOvpDMlyBZDT8SQvnY9lhKHmlv2sLvQ6uoO6IhhuA","42cm2Ctprx7caXoz1b_UxuStSQNyBeVuh9AFGnJjCHsR45W-uiQ-F-IpG6E28Nh55pB8WAJrVPzPcestqgDFdw"]],["Aliza Goldberg","0Es9c-ozyUJA8WrwfZqKmvh0uiUPvcRO2YhhvttM9ipo7Afv-vvzZveGk-5BncTV6l2YIWh7jvpV4q7GjzDvbQ",["_OWIZEF2xXw7W-AyfHXK-AsOdMee1JuDWjCxWF3G6JyrfBEcANPCA8qPiNSm_tcBWcfkc7N9vSIsOBBkX8Mgcg","qgXrtk7OcLgnv9gcDJZipVcxl6ZkijfdnvTuUvqFfjVk71lrsDBJmx1Q9HU7gVVVV_cpm1-nSq0NdSe0O39oDw"]],["קורסילנד","9oDgCm21JV9Qawl1SVTW_b0OMJwXro12isdHcUeo_HeZxFQk7MyGxPyvpWJO3-aNJT0Z1kjsGIgWQlnlbRFKOg",["mT5x3X_U5sbHS93PcHkqNXElcaN-dpJv5QkTjfxpQx1RbEqS7SlQiHPKa4ABJaQ2EhB2QYeKIz8aIkHdcfN5PQ","Al2kUF8DlqZ5tI83bkJCYXo0rs8PIhMZJc-s5Ay7eBLAXYE0huo6zgEKrGekfuLlcbGVRBC4jQx0pnlvQBvW"]],["נשמת חיים","gnTA0Hw66VAsXAeZj3HQrDqCtlb6MMfPQkNlcq-rfO0qaB6mTgVi146gTjcmG1qhXoOaWL88gur_oK0_KYJWJQ",["tlpzOUQFvGL2dIR3PzqiFRhY1a7hwc8dausMr7o3jIcj0XgUz4JFubDZdjlHygNsHhO2km6Tb2QeNEBdLv_rsw","Wm52EDomGtw7KrZpkQzIr4Hgy_nAgKJkaqLMTu5_6wp83utUBFFwUplcjyFV-UjMW9AkmMMAoT9ywsYuNtkvow"]],["DBT Academy","06n9QcNIJo138POm5xSyZco1ezicQBR3MB_6SNueDAe6Ss264tusLI_R6nOTx5W8MTCcegp0kI0o2t1HXc71SQ",["pTDM-Kr26Uthak50_M7B_H7TmCEsX-al9gFr1zWcDE_iGyBqqreF-1BLnCZaaJa1L5Lf_3XVmOvjFwC0go8VaIA","-DnzAE1ozG6xCrF8_8FCgKC1ubA5aW2CAIM0begrPr5Dy2At2_Zcm8TEv7FhOOcPoPuxANuokEEMKrHt6cJEj-s"]],["אילמה","w_WE2l4wcCgmFweFl7ShOCCKgJ8LvlDKXxIS89Fr-XGG5ZsTcCeQEK29fi_eY9MR80mc2Lc3Kgnlco95I1vXDg",["sov2D7BLduJHX84PNI-oy8RCdLqqKM1oWPtIu0phQI_QjFH9Jcla9NlewepmI9lO0I7z2dngPE30Nhgm8saW2GA","52k6iPayjur4IfBk6OR3MQU6VyKJTcIbnswxFjebTbpXddZQNIXqjwuTvfhXcvbxNhX420RIsrFzSduvMHojyhA"]],["אהלא וסהלא","8uBicQLxPrGC-Od9e84-2oz_Y3DvIJFyKUMJe61nWPi9iS6OGUCtOiZBPgAfVjwytEpTw_eTmxgyHQIHR5Wp-Qk",["ebBB85VS22CJxqxhPhDtUTJPVy734yiTOieqz9ckWSDoxtvjCWy2rabNPbwGv2swcmdME6Ox8sfM_SVwlvGYGcQ","_dSDApIv8n7q-MgtPGqB-AzxNBD6f612hZM4TSV6s1ZpUOX5-nE4TXLQj-RzPPufzzozkXZDHVWp9gi-ANcvnw"]],["אלפא. בוא להיות.","Ksg8IeIO0jbJJ0X_3h5eWak6FTKVTYinHSG2z3tnA5jeBfSzsXO5sBJnx4z0M-hmjcNz7rj_bqGTQ2w6GByOEko",["ysEwG69v4tUKPDGdfLjL10Io1oCTsYJ-GOon8YDRmQZbucbpOOWVPyRE-G4iACOoFJw8_0wUhbY_TAG6dM-hrA","r6INmJW-X1wf2ZHJ1RZYl0y51TWG2p5BKn6TWvxRNHESgRsIpDmjg7sjz9VJr_SHLsJkmo_Ftl7rAQlydPsT"]],["סטודיו שני","dES_MUhojljsmnKE1rikuAhN-EEJfyZwaOdIlGppsWXqy8Hc3mBZIJfdNUNOTS5I_7ijZA7W94YF8fw9L93D",["H03dHiahkehM2IYJAmqMUfTtdkbgaSakA17E2wygr6EqQWN6598g9aIPY4MRzamVoBTQS6maOiwlM6F7N8t9rw","lGOB2lCS9Vl4_D6c5jxtU033ohbfAXs5kyuLKlU6Djv9SAnPnUfuQ66MuVeB9YQGSqFAP1KF27M0PkAXtfePuw"]],["הכריש הורוד","i19GoCCj9oVfFR35rPjoXsmu-tDFCd0Bq_EC5es5KPV3LC0dsXNDIJxLDUkB-eUIA0eqqsUPA8BuleRftmdRJ5A",["0pFqq6rIt_GM7fAHU11AXK3U96zDCQJ74ZnLZHlIVo_PMPvBWaWAmLA3OBceGU1EsrnJ2a4nDcKcFnHZF8WI9Q","TMC9W1FGfmCoyWYLUmVLyRKN37yMj8zHD_fDvwG3-52IFZeBFy3MKgMUBnwHE7ipbwHz3KaB97g7u1rVQt0ndQ"]],["אשמן היום השמיני.","gMAepNPt1Jqx-BExIIHaZ3tW4f3r3GVM2OfnrUgJ6fTqc8AQol2FytLJhIl-e5aVKlXf-fY4cxf-5q-f5DHTn3s",["tR-HVmy51vKMSp3DmRoZq7TCCeKSC46iDtDqlNR-NnZPYgiuuecvChG2MEFcts_CuP2WrFwIQSF3MxGoDrcwBA","eMUKJXlI-RPJZOx1hOgceVFQX5xzsoz4l9ZIW_6K7M3joCHG_b3tUGJ-6wzTGkCJ0R9g7dnnKL2CPg56NnhxJg"]],["רואי גרין","q4NBayil3dDFmZDtmTJbNceTzqbRUTAapa9xa7CcR8GFU9ywEVJTs-yVOpK4x2uJTiSQrH2gSRWCfM1pZ6jrnko",["33TH-_IatU_WwnxivlKcVAYFtWP3C8kkAJDSrzIYirT30w9ZJHOpIpG5JlylhF7FVvSeih_CT3RUm4nGV7qv","ryLY-ag6OZRYNJ5CepzCylXafiR6cs93wEi_dzsxasIDu3JXhUq-XpZqSolFYvA7oltbR0zy7zp0mGgG67qOwQ"]],["הירח שבפנים","ijS_dsNKRXYE-sFMp1Zk0yo7U03QXhlZ2fbO2aUhBKSVsLkb7Svh3XtrOJ90L15YH2HkGLo9OW37vog2otMp",["Vy9zFCdFGJrH-SJmy6t4eIbD8ipDIMBJ17Rq6dT_Jvom0oHghVQxLLY_FmP5LQAaRFoQkW1mZaJvYDM7F-Afr8I","NWCBYf7MbIPROX4vP3DJ-WVYhMCojXiB-nwIieg_XoGOrMPlOMc3tfrUPIl9QV_I64PXn8FxyY7EqTG68ICxuA"]]];
 const ico = (h,s=160) => `${P}${h}=s${s}`;
 const shot = h => `${P}${h}=w560`;
 
@@ -419,7 +403,7 @@ const WORK = [
 /* ---------- clock ---------- */
 const clock = document.getElementById('clock');
 const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit'});
-const tick = () => clock.textContent = `Dera Ghazi Khan, PK  ${fmt.format(new Date())}`;
+const tick = () => clock.textContent = `Islamabad, PK  ${fmt.format(new Date())}`;
 tick(); setInterval(tick,1000);
 
 /* ---------- build marquee & rows ---------- */
@@ -578,25 +562,21 @@ if(matchMedia('(pointer:fine)').matches){
 }
 
 /* ---------- phone sequence ---------- */
-const SEQ=[{type:'shot',src:shot(SHOTS[0]),name:'DYO Courses'},{type:'shot',src:shot(SHOTS[1]),name:'DYO Courses'}]
-  .concat(APPS.slice(1).map(a=>({type:'splash',icon:a[1],name:a[0]})))
-  .concat([{type:'shot',src:shot(SHOTS[2]),name:'DYO Courses'},{type:'shot',src:shot(SHOTS[3]),name:'DYO Courses'}]);
+const SEQ=APPS.flatMap((a,n)=>a[2].map(h=>({src:shot(h),icon:a[1],name:a[0],n:n+1})));
 const layer=document.getElementById('layer'), screen=document.getElementById('screen');
 const cnt=document.getElementById('cnt'), brand=document.getElementById('brandName');
-document.getElementById('total').textContent='25+';
+document.getElementById('total').textContent=APPS.length;
 let cur_i=-1, appNo=1;
 function show(i){
   if(i===cur_i) return; cur_i=i; const it=SEQ[i];
-  layer.innerHTML = it.type==='shot'
-    ? `<img class="shot" src="${it.src}" alt="">`
-    : `<div class="layer splash"><img class="blur" src="${ico(it.icon,96)}" alt=""><img class="ico" src="${ico(it.icon,240)}" alt=""><div class="nm" dir="auto">${it.name}</div></div>`;
-  if(!RM){screen.classList.remove('glitch');void screen.offsetWidth;screen.classList.add('glitch');GL.glitch=Math.min(1,GL.glitch+.55);}
-  const n = it.type==='splash' ? APPS.findIndex(a=>a[0]===it.name)+1 : 1;
-  cnt.textContent=String(n).padStart(2,'0'); brand.textContent=it.name;
-  Audio_.blip(it.type==='splash'?520+n*18:440);
+  layer.innerHTML=`<img class="shot" src="${it.src}" alt="${it.name} screenshot">`;
+  if(!RM){screen.classList.remove('glitch');void screen.offsetWidth;screen.classList.add('glitch');GL.glitch=Math.min(1,GL.glitch+.45);}
+  cnt.textContent=String(it.n).padStart(2,'0');
+  brand.innerHTML=`<img src="${ico(it.icon,64)}" alt=""><span dir="auto">${it.name}</span>`;
+  Audio_.blip(500+it.n*16);
 }
 // preload
-SEQ.forEach(it=>{if(it.type==='shot'){new Image().src=it.src;}else{new Image().src=ico(it.icon,240);new Image().src=ico(it.icon,96);}});
+SEQ.forEach((it,k)=>setTimeout(()=>{new Image().src=it.src;new Image().src=ico(it.icon,64);},k*60));
 show(0);
 const steps=[...document.querySelectorAll('.step')];
 function setStep(k){steps.forEach((s,i)=>s.classList.toggle('on',i===k));}
@@ -608,7 +588,7 @@ hn.querySelectorAll('.row').forEach(r=>{r.innerHTML=[...r.textContent].map(c=>`<
 /* ---------- gate + loading ---------- */
 const gate=document.getElementById('gate'), count=document.getElementById('count');
 let pct=0, target=0;
-const assets=[document.fonts?document.fonts.ready:Promise.resolve(), ...SEQ.slice(0,4).map(it=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=it.type==='shot'?it.src:ico(it.icon,240);}))];
+const assets=[document.fonts?document.fonts.ready:Promise.resolve(), ...SEQ.slice(0,4).map(it=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=it.src;}))];
 let done=0; assets.forEach(p=>p.then(()=>{done++;target=done/assets.length*100;}));
 setTimeout(()=>target=100,3500);
 (function ld(){pct+=(target-pct)*.12; if(target-pct<.5) pct=target; count.textContent=`loading ${Math.round(pct)}%`;
@@ -646,12 +626,12 @@ function start(){
 
   // pinned platform sequence
   ScrollTrigger.create({
-    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*Math.max(4,SEQ.length*.42)),
+    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*Math.max(4,SEQ.length*.26)),
     pin:'#pin', scrub:true, anticipatePin:1,
     onUpdate:self=>{
       const p=self.progress, i=Math.min(SEQ.length-1,Math.floor(p*SEQ.length));
       show(i);
-      setStep(i<2?0:(i<SEQ.length-2?1:2));
+      setStep(i<2?0:(i<SEQ.length-8?1:2));
     }
   });
 
