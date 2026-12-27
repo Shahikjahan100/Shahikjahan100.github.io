@@ -146,7 +146,11 @@ section{position:relative}
 .pcard:hover h3{color:var(--champ)}
 .pcard .st{font-family:var(--mono);font-size:12px;color:var(--dust)}
 .pcard p{color:#CFC6B8;margin-top:6px;max-width:48ch}
-@media (max-width:900px){.pgrid{grid-template-columns:1fr}}
+.pcard.wide{grid-column:1/-1}
+.pcard.wide .im{aspect-ratio:21/9;display:flex;justify-content:center;align-items:center;gap:3%;background:radial-gradient(ellipse at 50% 30%,#2a2420,#100d0b 75%)}
+.pcard.wide .im img{width:auto;height:88%;object-fit:contain;border-radius:14px;box-shadow:0 30px 60px -20px #000}
+.pcard.wide .im img:nth-child(2){height:96%}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.pcard.wide .im{aspect-ratio:4/3}}
 /* work list */
 .work{padding:clamp(110px,18vh,200px) var(--gut) 40px}
 .sec-h{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:end;margin-bottom:clamp(40px,6vh,70px)}
@@ -311,8 +315,8 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
   <!-- personal projects -->
   <section class="proj" id="projects" aria-label="Personal projects">
     <div class="sec-h">
-      <h2>Personal projects</h2>
-      <p>Flutter apps I designed and built on my own. Each one opens its repository.</p>
+      <h2>More apps</h2>
+      <p>Aurylius, which I built at Aurelius, plus Flutter apps I designed and built on my own.</p>
     </div>
     <div class="pgrid" id="pgrid"></div>
   </section>
@@ -349,7 +353,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
         <div class="when">Nov 2025 to May 2026</div>
         <h3>Aurelius</h3>
         <div class="role">Full-stack engineer, contract</div>
-        <p>A social productivity and coaching app with journaling, habits and challenges, a Flutter web admin panel, and an alarm you can only dismiss by finishing a challenge.</p>
+        <p>Built <a href="https://play.google.com/store/apps/details?id=com.aurylius.auryliusapp" target="_blank" rel="noopener" style="color:var(--champ);border-bottom:1px solid rgba(232,213,183,.4)">Aurylius</a>, a social productivity app with journaling, habits and challenges, plus a Flutter web admin panel and an alarm you can only dismiss by finishing a challenge.</p>
       </div>
       <div class="tl-i">
         <div class="when">May 2026 to now</div>
@@ -415,7 +419,8 @@ const PROJ=[
  ["Furniture shop","Flutter","Browse categories, view a product in detail and add it to the cart.","FURNITURE-SHOP","a5f3d2d5-9d3b-48d4-b803-6a04cb0015a0"],
  ["Grocery app","Flutter","Fresh produce by category, a basket with quantities and checkout.","grocery_app","7b393beb-2703-4d8b-aaa6-4b8df319fd80"]
 ];
-document.getElementById('pgrid').innerHTML=PROJ.map(p=>`<a class="pcard" href="https://github.com/Shahikjahan100/${p[3]}" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://github.com/Shahikjahan100/${p[3]}/assets/139509529/${p[4]}" alt="${p[0]} app screens"></div><div class="cap"><h3>${p[0]}</h3><span class="st">${p[1]}</span></div><p>${p[2]}</p></a>`).join('');
+const AURS=["8m4S2GSei4LoUMmT7YnSfbQs3K5mxxtTbOGMlyC2SVggRYIKK_RG99qCHzeUQZ-L_sHSPYBN-e2uB9M68oCyuGw","Rn7N3qRyh0rPq2JgAneuHe-fLaK0TknABhFKDPco87tX-Gujs0Ea4gC5Fri4HWTpMqarUD0TQMCRSdDEupKpBg","AHlJXCg02rZd6DGnUhkAjjeL8YEvsBnIAPBe81PMNGPGuSo5XAbUNgrDNlorDmAPZ68xAIX5m6YqLlKL41oVAyw"];
+document.getElementById('pgrid').innerHTML=`<a class="pcard wide" href="https://play.google.com/store/apps/details?id=com.aurylius.auryliusapp" target="_blank" rel="noopener"><div class="im">${AURS.map(h=>`<img loading="lazy" src="https://play-lh.googleusercontent.com/${h}=h900" alt="Aurylius screen">`).join('')}</div><div class="cap"><h3>Aurylius</h3><span class="st">Flutter, Node.js, AWS</span></div><p>Social media without the brain rot: daily challenges, habit goals, a consistency score and voice or text journaling. Built at Aurelius, live on Google Play.</p></a>`+PROJ.map(p=>`<a class="pcard" href="https://github.com/Shahikjahan100/${p[3]}" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="https://github.com/Shahikjahan100/${p[3]}/assets/139509529/${p[4]}" alt="${p[0]} app screens"></div><div class="cap"><h3>${p[0]}</h3><span class="st">${p[1]}</span></div><p>${p[2]}</p></a>`).join('');
 
 /* ---------- clock ---------- */
 const clock = document.getElementById('clock');
