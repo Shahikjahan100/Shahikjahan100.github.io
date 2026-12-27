@@ -236,22 +236,10 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
 }
 </style>
 </head>
-<body class="locked">
+<body>
 
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="cur" aria-hidden="true"></div>
-
-<!-- gate -->
-<div id="gate" role="dialog" aria-label="Enter site">
-  <div class="gate-in">
-    <div class="gate-count" id="count">loading 0%</div>
-    <div class="gate-name">Shahik Jahan</div>
-    <div class="gate-btns">
-      <button class="btn-enter" id="enterSound">Enter with sound</button>
-      <button class="btn-quiet" id="enterQuiet">Enter without sound</button>
-    </div>
-  </div>
-</div>
 
 <!-- HUD -->
 <header>
@@ -303,7 +291,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
 
       <div class="counter" aria-live="polite">
         <strong id="cnt">01</strong>
-        <div>of <span id="total">09</span> featured apps</div>
+        <div>of <span id="total">15</span> featured apps</div>
         <div class="brand" id="brandName">DYO Courses</div>
       </div>
     </div>
@@ -318,7 +306,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
     <div class="track" id="track1"></div>
     <div class="track rev" id="track2"></div>
   </div>
-  <div class="marquee-cap"><span>All 22 apps built on dyo_framework</span><span>Hover to see a name</span></div>
+  <div class="marquee-cap"><span>All 28 apps built on dyo_framework</span><span>Hover to see a name</span></div>
 
   <!-- personal projects -->
   <section class="proj" id="projects" aria-label="Personal projects">
@@ -436,12 +424,6 @@ const tick = () => clock.textContent = `Islamabad, PK  ${fmt.format(new Date())}
 tick(); setInterval(tick,1000);
 
 /* ---------- build marquee & rows ---------- */
-const tile = a => `<div class="tile"><img loading="lazy" decoding="async" src="${ico(a[1])}" alt="${a[0]}" width="76" height="76"><span class="tip" dir="auto">${a[0]}</span></div>`;
-const half = Math.ceil(APPS.length/2);
-const r1 = APPS.slice(0,half), r2 = APPS.slice(half).concat(APPS.slice(0,2));
-document.getElementById('track1').innerHTML = (r1.map(tile).join('')).repeat(2);
-document.getElementById('track2').innerHTML = (r2.map(tile).join('')).repeat(2);
-
 document.getElementById('rows').innerHTML = WORK.map((w,i)=>`
  <div class="row-item">
   <button class="row-btn" aria-expanded="false" aria-controls="rb${i}">
@@ -506,6 +488,7 @@ const Audio_ = (() => {
       document.getElementById('soundLbl').textContent=v?'Sound on':'Sound off';
     },
     get on(){return on},
+    unlock(){ if(ctx&&ctx.state==='suspended'&&on) ctx.resume(); },
     blip(f=880){
       if(!on||!ctx) return;
       const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
@@ -515,7 +498,7 @@ const Audio_ = (() => {
     }
   };
 })();
-document.getElementById('soundBtn').addEventListener('click',()=>Audio_.set(!Audio_.on));
+document.getElementById('soundBtn').addEventListener('click',e=>{e.stopPropagation();const v=!Audio_.on;Audio_.set(v);Audio_.unlock();try{localStorage.setItem('sj-sound',v?'on':'off');}catch(_){}});
 
 /* ---------- WebGL background ---------- */
 const GL = (() => {
@@ -592,8 +575,29 @@ if(matchMedia('(pointer:fine)').matches){
 
 /* ---------- phone sequence ---------- */
 // hand-picked: clean store screenshots only, one per app
-const FEATURED=[[7,"SobKoVDSYr5na_3CDmf9sSeo7vy_ajD_DkD4Jtxmy698iZv9DAH5zeDy_-i2hiVkjD_-2gfR2eCJttad_7UPbw"],[1,"-NdiT2ggAWwCwxDDDa8jBYlvKjSp6xZJHOq5NhTC1GrXsWn17G_UlLuU7zsG3euGbE2oeSTuK89YjYv-AcxuJw"],[2,"pcsb/AEecphZhrtl59Gm9x3DIvc5C7eUjlzwc4nrB6szwt-3Ov7WX2-_ezZMKuYRZSWhb1c77lQwKCx0TxXM6dyzfhQDkO1SkNpTKsa2M"],[3,"-v2GzzQa8-nFqOU2V5qEEUz1El9XAbLdJe0TJ0-GlZ-EwFoIJQQLSbSCOl36h269CtacVEkYmqAPgQaJCvAG"],[4,"urfFmzwNm3BXgVquUknNkBswOZRFD4omeKe6Mtztfp5aa-L4LrYlbb5yHxHvHZR0aHiNK_1XStPpjl6fXS2dfg"],[5,"_apdgQ5r57QTnA7ZPFjbRQSsz1d-oCc17hUgLxM0_GpMy_h-fMq1KBiujkrU3Ukng2Xm_kSgGoB47YU3FF1aJg"],[17,"lGOB2lCS9Vl4_D6c5jxtU033ohbfAXs5kyuLKlU6Djv9SAnPnUfuQ66MuVeB9YQGSqFAP1KF27M0PkAXtfePuw"],[16,"QHeMHLRM3wgW8ufVh7UK3ZOOsUYbRIwLkVRkbe7XW6B4nhYkZMfROChZI4Shfmdd6AKjBthtIzXs3iRd7srzjaE"],[20,"ryLY-ag6OZRYNJ5CepzCylXafiR6cs93wEi_dzsxasIDu3JXhUq-XpZqSolFYvA7oltbR0zy7zp0mGgG67qOwQ"]];
-const SEQ=FEATURED.map(([a,h],k)=>({src:shot(h),icon:APPS[a][1],name:APPS[a][0],n:k+1}));
+const MZ='https://is1-ssl.mzstatic.com/image/thumb/';
+const IOS=[
+ ["Torus - Lead Love","Purple221/v4/2f/b3/6b/2fb36bcc-3dee-156b-180e-c26316fe57c2/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource221/v4/f2/57/c5/f257c5ef-b0f6-d5eb-6d7c-12add54b6ba5/6.9-main-frame-v1-2.png"],
+ ["Business Club","Purple211/v4/a2/1b/b4/a21bb4f5-fdcd-6fff-5398-d4412fe021e9/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource211/v4/5f/3e/aa/5f3eaafc-2d02-f42b-ca90-59e80453d5c2/2.png"],
+ ["Israeli Bible","Purple211/v4/49/3d/7c/493d7c3f-3044-d1f4-dbdc-20f5e0ad58f4/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource221/v4/41/7d/80/417d8011-5188-db52-a591-339a4acb3d43/WhatsApp_Image_2025-09-07_at_15.34.49.jpg"],
+ ["Israeli Midrash","Purple221/v4/b5/c0/7b/b5c07b2f-6a77-eba2-dc31-7b368763c797/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource211/v4/db/9c/80/db9c80f6-4dae-bafb-ef27-52ccca2050be/WhatsApp_Image_2026-07-07_at_1.18.07_PM.jpg"],
+ ["COGNETICA EX","Purple221/v4/42/46/c8/4246c88f-ea93-54d4-c134-3df8ce69c5d6/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource211/v4/2d/3c/cc/2d3ccc6c-07a2-1516-23b3-b29884b98ea2/Copy_of_store_Phone_Screenshots_-_DYO_APP___U00282732_x_2048_px_U0029__U002810_U0029.jpg"],
+ ["Arts of Love","Purple221/v4/1f/13/cc/1f13cc21-cc27-c20a-d430-a015abea208d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource221/v4/2c/cc/02/2ccc02f1-75ac-9813-5295-0f3d2a59253c/Arts_of_Love_Mobile_4.png"]
+];
+const iosIco=(p,s=64)=>`${MZ}${p}/${s}x${s}bb.png`;
+const PLAY=[[7,"SobKoVDSYr5na_3CDmf9sSeo7vy_ajD_DkD4Jtxmy698iZv9DAH5zeDy_-i2hiVkjD_-2gfR2eCJttad_7UPbw"],[1,"-NdiT2ggAWwCwxDDDa8jBYlvKjSp6xZJHOq5NhTC1GrXsWn17G_UlLuU7zsG3euGbE2oeSTuK89YjYv-AcxuJw"],[2,"pcsb/AEecphZhrtl59Gm9x3DIvc5C7eUjlzwc4nrB6szwt-3Ov7WX2-_ezZMKuYRZSWhb1c77lQwKCx0TxXM6dyzfhQDkO1SkNpTKsa2M"],[3,"-v2GzzQa8-nFqOU2V5qEEUz1El9XAbLdJe0TJ0-GlZ-EwFoIJQQLSbSCOl36h269CtacVEkYmqAPgQaJCvAG"],[4,"urfFmzwNm3BXgVquUknNkBswOZRFD4omeKe6Mtztfp5aa-L4LrYlbb5yHxHvHZR0aHiNK_1XStPpjl6fXS2dfg"],[5,"_apdgQ5r57QTnA7ZPFjbRQSsz1d-oCc17hUgLxM0_GpMy_h-fMq1KBiujkrU3Ukng2Xm_kSgGoB47YU3FF1aJg"],[17,"lGOB2lCS9Vl4_D6c5jxtU033ohbfAXs5kyuLKlU6Djv9SAnPnUfuQ66MuVeB9YQGSqFAP1KF27M0PkAXtfePuw"],[16,"QHeMHLRM3wgW8ufVh7UK3ZOOsUYbRIwLkVRkbe7XW6B4nhYkZMfROChZI4Shfmdd6AKjBthtIzXs3iRd7srzjaE"],[20,"ryLY-ag6OZRYNJ5CepzCylXafiR6cs93wEi_dzsxasIDu3JXhUq-XpZqSolFYvA7oltbR0zy7zp0mGgG67qOwQ"]]
+  .map(([a,h])=>({src:shot(h),iconUrl:ico(APPS[a][1],64),name:APPS[a][0]}));
+const IOSF=IOS.map(x=>({src:`${MZ}${x[2]}/600x1300bb.jpg`,iconUrl:iosIco(x[1]),name:x[0]}));
+const SEQ=[];
+for(let k=0;k<Math.max(PLAY.length,IOSF.length);k++){ if(PLAY[k])SEQ.push(PLAY[k]); if(IOSF[k])SEQ.push(IOSF[k]); }
+SEQ.forEach((it,k)=>it.n=k+1);
+const tile = a => `<div class="tile"><img loading="lazy" decoding="async" src="${a[1]}" alt="${a[0]}" width="76" height="76"><span class="tip" dir="auto">${a[0]}</span></div>`;
+const ALL = APPS.map(a=>[a[0],ico(a[1])]).concat(IOS.map(x=>[x[0],iosIco(x[1],160)]));
+const half = Math.ceil(ALL.length/2);
+const r1 = ALL.slice(0,half), r2 = ALL.slice(half);
+document.getElementById('track1').innerHTML = (r1.map(tile).join('')).repeat(2);
+document.getElementById('track2').innerHTML = (r2.map(tile).join('')).repeat(2);
+
 const layer=document.getElementById('layer'), screen=document.getElementById('screen');
 const cnt=document.getElementById('cnt'), brand=document.getElementById('brandName');
 document.getElementById('total').textContent=String(SEQ.length).padStart(2,'0');
@@ -603,11 +607,11 @@ function show(i){
   layer.innerHTML=`<img class="shot" src="${it.src}" alt="${it.name} screenshot">`;
   if(!RM){screen.classList.remove('glitch');void screen.offsetWidth;screen.classList.add('glitch');GL.glitch=Math.min(1,GL.glitch+.45);}
   cnt.textContent=String(it.n).padStart(2,'0');
-  brand.innerHTML=`<img src="${ico(it.icon,64)}" alt=""><span dir="auto">${it.name}</span>`;
+  brand.innerHTML=`<img src="${it.iconUrl}" alt=""><span dir="auto">${it.name}</span>`;
   Audio_.blip(500+it.n*16);
 }
 // preload
-SEQ.forEach((it,k)=>setTimeout(()=>{new Image().src=it.src;new Image().src=ico(it.icon,64);},k*60));
+SEQ.forEach((it,k)=>setTimeout(()=>{new Image().src=it.src;new Image().src=it.iconUrl;},k*60));
 show(0);
 const steps=[...document.querySelectorAll('.step')];
 function setStep(k){steps.forEach((s,i)=>s.classList.toggle('on',i===k));}
@@ -616,22 +620,12 @@ function setStep(k){steps.forEach((s,i)=>s.classList.toggle('on',i===k));}
 const hn=document.getElementById('heroName');
 hn.querySelectorAll('.row').forEach(r=>{r.innerHTML=[...r.textContent].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');});
 
-/* ---------- gate + loading ---------- */
-const gate=document.getElementById('gate'), count=document.getElementById('count');
-let pct=0, target=0;
-const assets=[document.fonts?document.fonts.ready:Promise.resolve(), ...SEQ.slice(0,4).map(it=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=it.src;}))];
-let done=0; assets.forEach(p=>p.then(()=>{done++;target=done/assets.length*100;}));
-setTimeout(()=>target=100,3500);
-(function ld(){pct+=(target-pct)*.12; if(target-pct<.5) pct=target; count.textContent=`loading ${Math.round(pct)}%`;
-  if(pct>=100){count.textContent='ready';gate.classList.add('ready');} else requestAnimationFrame(ld);})();
-
-function enter(withSound){
-  if(withSound) Audio_.set(true);
-  gate.classList.add('gone'); document.body.classList.remove('locked');
-  start();
-}
-document.getElementById('enterSound').addEventListener('click',()=>enter(true));
-document.getElementById('enterQuiet').addEventListener('click',()=>enter(false));
+/* ---------- sound: on by default, remembered if turned off ---------- */
+let soundPref='on'; try{soundPref=localStorage.getItem('sj-sound')||'on';}catch(e){}
+if(soundPref==='on') Audio_.set(true);
+// browsers only allow audio after the first click, tap or key press
+const unlock=()=>{Audio_.unlock();['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,unlock,true));};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlock,true));
 
 /* ---------- scroll + motion ---------- */
 let started=false;
@@ -657,12 +651,12 @@ function start(){
 
   // pinned platform sequence
   ScrollTrigger.create({
-    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*3.2),
+    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*4.2),
     pin:'#pin', scrub:true, anticipatePin:1,
     onUpdate:self=>{
       const p=self.progress, i=Math.min(SEQ.length-1,Math.floor(p*SEQ.length));
       show(i);
-      setStep(i<3?0:(i<6?1:2));
+      setStep(i<4?0:(i<10?1:2));
     }
   });
 
@@ -684,7 +678,7 @@ function start(){
 
   ScrollTrigger.refresh();
 }
-if(RM){ /* reduced motion: allow entering instantly */ }
+start();
 })();
 </script>
 </body>
