@@ -291,7 +291,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
 
       <div class="counter" aria-live="polite">
         <strong id="cnt">01</strong>
-        <div>of <span id="total">22</span> apps shown</div>
+        <div>of <span id="total">09</span> featured apps</div>
         <div class="brand" id="brandName">DYO Courses</div>
       </div>
     </div>
@@ -306,7 +306,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
     <div class="track" id="track1"></div>
     <div class="track rev" id="track2"></div>
   </div>
-  <div class="marquee-cap"><span>Apps built on dyo_framework</span><span>Hover to see a name</span></div>
+  <div class="marquee-cap"><span>All 22 apps built on dyo_framework</span><span>Hover to see a name</span></div>
 
   <!-- other work -->
   <section class="work" id="work" aria-label="Other work">
@@ -562,10 +562,12 @@ if(matchMedia('(pointer:fine)').matches){
 }
 
 /* ---------- phone sequence ---------- */
-const SEQ=APPS.flatMap((a,n)=>a[2].map(h=>({src:shot(h),icon:a[1],name:a[0],n:n+1})));
+// hand-picked: clean store screenshots only, one per app
+const FEATURED=[[7,"SobKoVDSYr5na_3CDmf9sSeo7vy_ajD_DkD4Jtxmy698iZv9DAH5zeDy_-i2hiVkjD_-2gfR2eCJttad_7UPbw"],[1,"-NdiT2ggAWwCwxDDDa8jBYlvKjSp6xZJHOq5NhTC1GrXsWn17G_UlLuU7zsG3euGbE2oeSTuK89YjYv-AcxuJw"],[2,"pcsb/AEecphZhrtl59Gm9x3DIvc5C7eUjlzwc4nrB6szwt-3Ov7WX2-_ezZMKuYRZSWhb1c77lQwKCx0TxXM6dyzfhQDkO1SkNpTKsa2M"],[3,"-v2GzzQa8-nFqOU2V5qEEUz1El9XAbLdJe0TJ0-GlZ-EwFoIJQQLSbSCOl36h269CtacVEkYmqAPgQaJCvAG"],[4,"urfFmzwNm3BXgVquUknNkBswOZRFD4omeKe6Mtztfp5aa-L4LrYlbb5yHxHvHZR0aHiNK_1XStPpjl6fXS2dfg"],[5,"_apdgQ5r57QTnA7ZPFjbRQSsz1d-oCc17hUgLxM0_GpMy_h-fMq1KBiujkrU3Ukng2Xm_kSgGoB47YU3FF1aJg"],[17,"lGOB2lCS9Vl4_D6c5jxtU033ohbfAXs5kyuLKlU6Djv9SAnPnUfuQ66MuVeB9YQGSqFAP1KF27M0PkAXtfePuw"],[16,"QHeMHLRM3wgW8ufVh7UK3ZOOsUYbRIwLkVRkbe7XW6B4nhYkZMfROChZI4Shfmdd6AKjBthtIzXs3iRd7srzjaE"],[20,"ryLY-ag6OZRYNJ5CepzCylXafiR6cs93wEi_dzsxasIDu3JXhUq-XpZqSolFYvA7oltbR0zy7zp0mGgG67qOwQ"]];
+const SEQ=FEATURED.map(([a,h],k)=>({src:shot(h),icon:APPS[a][1],name:APPS[a][0],n:k+1}));
 const layer=document.getElementById('layer'), screen=document.getElementById('screen');
 const cnt=document.getElementById('cnt'), brand=document.getElementById('brandName');
-document.getElementById('total').textContent=APPS.length;
+document.getElementById('total').textContent=String(SEQ.length).padStart(2,'0');
 let cur_i=-1, appNo=1;
 function show(i){
   if(i===cur_i) return; cur_i=i; const it=SEQ[i];
@@ -626,12 +628,12 @@ function start(){
 
   // pinned platform sequence
   ScrollTrigger.create({
-    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*Math.max(4,SEQ.length*.26)),
+    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*3.2),
     pin:'#pin', scrub:true, anticipatePin:1,
     onUpdate:self=>{
       const p=self.progress, i=Math.min(SEQ.length-1,Math.floor(p*SEQ.length));
       show(i);
-      setStep(i<2?0:(i<SEQ.length-8?1:2));
+      setStep(i<3?0:(i<6?1:2));
     }
   });
 
