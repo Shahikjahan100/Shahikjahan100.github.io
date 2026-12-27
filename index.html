@@ -84,38 +84,31 @@ section{position:relative}
 .cue span{display:block;width:1px;height:38px;background:linear-gradient(var(--champ),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-/* platform (pinned) */
-.platform{min-height:100vh}
-.pin{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,90px);padding:0 var(--gut)}
-.steps{position:relative;height:330px;max-width:420px}
-.step{position:absolute;inset:0;opacity:0;transform:translateY(-14px);transition:opacity .2s, transform .3s;pointer-events:none}
-.step.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .22s, transform .9s .22s cubic-bezier(.2,.7,.1,1)}
-.step-n{font-family:var(--mono);font-size:12px;color:var(--dust);margin-bottom:18px;display:flex;gap:14px;align-items:center}
+/* platform */
+.platform{padding:clamp(100px,16vh,170px) 0 0}
+.pf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:0 var(--gut);margin-bottom:clamp(44px,7vh,80px)}
+.step-n{font-family:var(--mono);font-size:12px;color:var(--dust);margin-bottom:16px;display:flex;gap:14px;align-items:center}
 .step-n::after{content:"";height:1px;width:48px;background:var(--line)}
-.step h3{font-weight:300;font-size:clamp(34px,3.6vw,60px);line-height:.98;letter-spacing:-.025em;font-variation-settings:"wdth" 90;margin-bottom:18px;color:var(--bone)}
-.step p{color:#CFC6B8;max-width:38ch}
-.step code{font-family:var(--mono);font-size:.86em;color:var(--champ)}
-
-.phone{width:clamp(220px,20vw,300px);aspect-ratio:9/19.3;border-radius:42px;padding:10px;background:linear-gradient(150deg,#3b342d,#1a1714 40%,#2b2621);box-shadow:0 0 0 1px #4a4239 inset,0 40px 90px -30px #000,0 0 120px -40px rgba(232,213,183,.25);position:relative}
-.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#0d0b09}
-.screen::before{content:"";position:absolute;top:10px;left:50%;width:30%;height:22px;transform:translateX(-50%);background:#000;border-radius:20px;z-index:5}
-.layer{position:absolute;inset:0}
-.layer img.shot{width:100%;height:100%;object-fit:cover;object-position:top}
-.splash{display:grid;place-items:center;overflow:hidden}
-.splash .blur{position:absolute;inset:-30%;width:160%;height:160%;object-fit:cover;filter:blur(38px) saturate(1.3) brightness(.7);transform:scale(1.1)}
-.splash .ico{position:relative;width:38%;aspect-ratio:1;border-radius:22%;box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
-.splash .nm{position:absolute;bottom:13%;left:0;right:0;text-align:center;font-size:14px;font-weight:500;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.screen.glitch .layer{animation:gl .26s steps(2) 1}
-@keyframes gl{
-  0%{clip-path:inset(8% 0 62% 0);transform:translate(-6px,0);filter:hue-rotate(40deg)}
-  33%{clip-path:inset(46% 0 22% 0);transform:translate(7px,0)}
-  66%{clip-path:inset(72% 0 4% 0);transform:translate(-3px,0);filter:hue-rotate(-30deg)}
-  100%{clip-path:inset(0);transform:none;filter:none}}
-.counter{font-family:var(--mono);font-size:12px;color:var(--dust);justify-self:end;text-align:right;line-height:1.9}
-.counter strong{display:block;font-family:var(--f);font-weight:200;font-size:clamp(64px,8vw,140px);line-height:.9;letter-spacing:-.04em;color:var(--champ);font-variation-settings:"wdth" 70}
-.counter .brand{color:var(--bone);font-family:var(--f);font-size:15px;min-height:1.6em;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:6px}
-.counter .brand img{width:30px;height:30px;border-radius:8px}
-
+.pf-steps h3{font-weight:300;font-size:clamp(28px,2.8vw,46px);line-height:1;letter-spacing:-.025em;font-variation-settings:"wdth" 90;margin-bottom:14px;color:var(--bone)}
+.pf-steps p{color:#CFC6B8;max-width:40ch}
+.pf-steps code{font-family:var(--mono);font-size:.86em;color:var(--champ)}
+.shots{position:relative;overflow:hidden;display:grid;gap:26px}
+.shots::before,.shots::after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:2;pointer-events:none}
+.shots::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.shots::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
+.srow{display:flex;gap:18px;width:max-content;animation:slide 150s linear infinite}
+.srow.rev{animation-direction:reverse;animation-duration:170s}
+.shots:hover .srow{animation-play-state:paused}
+.sc{flex:none;margin:0}
+.sc img.s{display:block;height:clamp(300px,32vw,470px);width:auto;border-radius:18px;box-shadow:0 30px 60px -28px #000;background:var(--slate)}
+.sc figcaption{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;color:#CFC6B8}
+.sc figcaption img{width:24px;height:24px;border-radius:6px}
+.stores{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:0 var(--gut);margin-top:clamp(36px,5vh,56px)}
+.store{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:999px;padding:10px 18px 10px 14px;color:var(--bone);font-size:15px;transition:border-color .3s,color .3s}
+.store:hover{border-color:var(--champ);color:var(--champ)}
+.store svg{width:22px;height:22px;fill:currentColor}
+.stores .note{color:var(--dust);font-size:14px;margin-left:6px}
+@media (max-width:900px){.pf-steps{grid-template-columns:1fr}}
 /* scale sentence */
 .scale{padding:clamp(100px,18vh,200px) var(--gut) clamp(60px,10vh,120px)}
 .scale p{font-weight:250;font-size:clamp(30px,4.4vw,78px);line-height:1.06;letter-spacing:-.025em;max-width:20ch;font-variation-settings:"wdth" 88}
@@ -129,8 +122,8 @@ section{position:relative}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
 .tile{position:relative;flex:0 0 auto;width:76px;height:76px;border-radius:19px;overflow:visible}
-.tile img{width:100%;height:100%;border-radius:19px;filter:grayscale(.55) brightness(.85);transition:filter .4s, transform .4s cubic-bezier(.2,.7,.1,1)}
-.tile:hover img{filter:none;transform:translateY(-4px) scale(1.06)}
+.tile img{width:100%;height:100%;border-radius:19px;transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.tile:hover img{transform:translateY(-4px) scale(1.06)}
 .tile .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);white-space:nowrap;font-size:12px;background:var(--champ);color:var(--ink);padding:4px 9px;opacity:0;transition:.25s;pointer-events:none}
 .tile:hover .tip{opacity:1;transform:translate(-50%,0)}
 .marquee-cap{display:flex;justify-content:space-between;padding:0 var(--gut);margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dust)}
@@ -275,34 +268,31 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:26px var(--gu
 
   <!-- platform -->
   <section class="platform" id="platform" aria-label="The DYO platform">
-    <div class="pin" id="pin">
-      <div class="steps">
-        <article class="step on" data-step="0">
-          <div class="step-n">1 of 3</div>
-          <h3>One codebase</h3>
-          <p>At DYO App I architect and maintain <code>dyo_framework</code>, a multi-tenant Flutter and Firebase platform. Courses, quizzes, cohorts, timed lesson unlocks, subscriptions, video and push notifications are written once.</p>
-        </article>
-        <article class="step" data-step="1">
-          <div class="step-n">2 of 3</div>
-          <h3>A different brand for every client</h3>
-          <p>Each client gets their own app, with its own name, icon, colours and content, built from the same core. Keep scrolling: every screen here is from a live app in the stores.</p>
-        </article>
-        <article class="step" data-step="2">
-          <div class="step-n">3 of 3</div>
-          <h3>Shipped to every store</h3>
-          <p>iOS, Android and web, built and released through Codemagic CI/CD. I handle App Store review, Play Console, in-app purchases with RevenueCat, and right-to-left layouts for Hebrew and Arabic.</p>
-        </article>
-      </div>
-
-      <div class="phone" aria-hidden="true">
-        <div class="screen" id="screen"><div class="layer" id="layer"></div></div>
-      </div>
-
-      <div class="counter" aria-live="polite">
-        <strong id="cnt">01</strong>
-        <div>of <span id="total">15</span> featured apps</div>
-        <div class="brand" id="brandName">DYO Courses</div>
-      </div>
+    <div class="pf-steps">
+      <article>
+        <div class="step-n">1 of 3</div>
+        <h3>One codebase</h3>
+        <p>At DYO App I architect and maintain <code>dyo_framework</code>, a multi-tenant Flutter and Firebase platform. Courses, quizzes, cohorts, timed lesson unlocks, subscriptions, video and push notifications are written once.</p>
+      </article>
+      <article>
+        <div class="step-n">2 of 3</div>
+        <h3>A brand for every client</h3>
+        <p>Each client gets their own app, with its own name, icon, colours and content, built from the same core. Every screen below is from a live app in the stores.</p>
+      </article>
+      <article>
+        <div class="step-n">3 of 3</div>
+        <h3>Shipped to every store</h3>
+        <p>iOS, Android and web, released through Codemagic CI/CD. I handle App Store review, Play Console, in-app purchases with RevenueCat, and right-to-left layouts for Hebrew and Arabic.</p>
+      </article>
+    </div>
+    <div class="shots" aria-label="Screens from apps built on dyo_framework">
+      <div class="srow" id="srow1"></div>
+      <div class="srow rev" id="srow2"></div>
+    </div>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/us/developer/dror-or/id1592887495" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
+      <a class="store" href="https://play.google.com/store/apps/dev?id=6311456175251758559" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2m-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.244 13.853 7.851 12 7.851s-3.59.393-5.137 1.098L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.344-4.103-2.689-7.575-6.118-9.44"/></svg><span>Google Play</span></a>
+      <span class="note">Live on the App Store and Google Play. Hover to pause.</span>
     </div>
   </section>
 
@@ -598,36 +588,22 @@ const IOS=[
  ["Arts of Love","Purple221/v4/1f/13/cc/1f13cc21-cc27-c20a-d430-a015abea208d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png","PurpleSource221/v4/2c/cc/02/2ccc02f1-75ac-9813-5295-0f3d2a59253c/Arts_of_Love_Mobile_4.png"]
 ];
 const iosIco=(p,s=64)=>`${MZ}${p}/${s}x${s}bb.png`;
-const PLAY=[[7,"SobKoVDSYr5na_3CDmf9sSeo7vy_ajD_DkD4Jtxmy698iZv9DAH5zeDy_-i2hiVkjD_-2gfR2eCJttad_7UPbw"],[1,"-NdiT2ggAWwCwxDDDa8jBYlvKjSp6xZJHOq5NhTC1GrXsWn17G_UlLuU7zsG3euGbE2oeSTuK89YjYv-AcxuJw"],[2,"pcsb/AEecphZhrtl59Gm9x3DIvc5C7eUjlzwc4nrB6szwt-3Ov7WX2-_ezZMKuYRZSWhb1c77lQwKCx0TxXM6dyzfhQDkO1SkNpTKsa2M"],[3,"-v2GzzQa8-nFqOU2V5qEEUz1El9XAbLdJe0TJ0-GlZ-EwFoIJQQLSbSCOl36h269CtacVEkYmqAPgQaJCvAG"],[4,"urfFmzwNm3BXgVquUknNkBswOZRFD4omeKe6Mtztfp5aa-L4LrYlbb5yHxHvHZR0aHiNK_1XStPpjl6fXS2dfg"],[5,"_apdgQ5r57QTnA7ZPFjbRQSsz1d-oCc17hUgLxM0_GpMy_h-fMq1KBiujkrU3Ukng2Xm_kSgGoB47YU3FF1aJg"],[17,"lGOB2lCS9Vl4_D6c5jxtU033ohbfAXs5kyuLKlU6Djv9SAnPnUfuQ66MuVeB9YQGSqFAP1KF27M0PkAXtfePuw"],[16,"QHeMHLRM3wgW8ufVh7UK3ZOOsUYbRIwLkVRkbe7XW6B4nhYkZMfROChZI4Shfmdd6AKjBthtIzXs3iRd7srzjaE"],[20,"ryLY-ag6OZRYNJ5CepzCylXafiR6cs93wEi_dzsxasIDu3JXhUq-XpZqSolFYvA7oltbR0zy7zp0mGgG67qOwQ"]]
-  .map(([a,h])=>({src:shot(h),iconUrl:ico(APPS[a][1],64),name:APPS[a][0]}));
-const IOSF=IOS.map(x=>({src:`${MZ}${x[2]}/600x1300bb.jpg`,iconUrl:iosIco(x[1]),name:x[0]}));
-const SEQ=[];
-for(let k=0;k<Math.max(PLAY.length,IOSF.length);k++){ if(PLAY[k])SEQ.push(PLAY[k]); if(IOSF[k])SEQ.push(IOSF[k]); }
-SEQ.forEach((it,k)=>it.n=k+1);
+const PLAYS=[[5, "_apdgQ5r57QTnA7ZPFjbRQSsz1d-oCc17hUgLxM0_GpMy_h-fMq1KBiujkrU3Ukng2Xm_kSgGoB47YU3FF1aJg"], [10, "_OWIZEF2xXw7W-AyfHXK-AsOdMee1JuDWjCxWF3G6JyrfBEcANPCA8qPiNSm_tcBWcfkc7N9vSIsOBBkX8Mgcg"], [10, "qgXrtk7OcLgnv9gcDJZipVcxl6ZkijfdnvTuUvqFfjVk71lrsDBJmx1Q9HU7gVVVV_cpm1-nSq0NdSe0O39oDw"], [15, "ebBB85VS22CJxqxhPhDtUTJPVy734yiTOieqz9ckWSDoxtvjCWy2rabNPbwGv2swcmdME6Ox8sfM_SVwlvGYGcQ"], [14, "uBL5fiONVDxuF41d8kjFAmO6QMfn_I169PUYQE6jVSkSz0bArE-u4lHjwTdf8L0Iz3Z_jWHnXEtB1bh8UEG24A"], [2, "pcsb/AEecphZhrtl59Gm9x3DIvc5C7eUjlzwc4nrB6szwt-3Ov7WX2-_ezZMKuYRZSWhb1c77lQwKCx0TxXM6dyzfhQDkO1SkNpTKsa2M"], [2, "pcsb/AEecphYrnWzVct6woLkySjozwso4FIFuxvbFLNmpBseXvJrp7w3FH-kuQRrJ5sRdu_F2eEdAKlA_c0oRUKjjNsiJumow91zmtg"], [20, "ryLY-ag6OZRYNJ5CepzCylXafiR6cs93wEi_dzsxasIDu3JXhUq-XpZqSolFYvA7oltbR0zy7zp0mGgG67qOwQ"], [11, "OY31Ieeet0khGLMCi1bt0zPaWn0V0y3asaDFWjR707GpDSF0W5Fl4INI6lI8PQeuOgvM1B4uwJykFIvL1iM7Qjc"], [8, "pcsb/AEecphb_SjapknAX5PefqZIs7SoPCBqbs6VNU1wtXcbjW1Nap0pfj5f4qGaG7tsninoFtEB2ySDGn5AyhAjVLjExgOUJD8_z9x0"], [1, "-NdiT2ggAWwCwxDDDa8jBYlvKjSp6xZJHOq5NhTC1GrXsWn17G_UlLuU7zsG3euGbE2oeSTuK89YjYv-AcxuJw"], [1, "UwBFx_Zl-CHJjU9Ttv9vOHhzGnRTC_RFHc4Zz6r4XySEJ_YeN2I0ylzOmT6iTGuFUNHzFIe_mOPvYgnnZvV_EA"], [1, "J-Nchc9wSSJe1bca14ypi9edrqi_Fch1Pn-EqA7q3_sHTYK4IXqCIe-RSZvLlYYjaeIv1Gq23QAClYA3TvVLNw"], [9, "wQ90qPmKmYOrluCLh5vPc_aXHdCjeiTIanjYUQi5uFpTP6onRkAMPgFfWr5PPN71fnqgAXU1zrktfiRjL3fM"], [4, "urfFmzwNm3BXgVquUknNkBswOZRFD4omeKe6Mtztfp5aa-L4LrYlbb5yHxHvHZR0aHiNK_1XStPpjl6fXS2dfg"], [13, "-DnzAE1ozG6xCrF8_8FCgKC1ubA5aW2CAIM0begrPr5Dy2At2_Zcm8TEv7FhOOcPoPuxANuokEEMKrHt6cJEj-s"], [13, "Kz2dcQ2uO1tkxVI01Pp33bcH2CKnh9sCKBmBQvHCZW6Eke_NrFfUvH4r7NNmssQGS5t5zRkc3tTtLLNL0Nh7czU"], [3, "-v2GzzQa8-nFqOU2V5qEEUz1El9XAbLdJe0TJ0-GlZ-EwFoIJQQLSbSCOl36h269CtacVEkYmqAPgQaJCvAG"], [3, "TFOAOCfFlfsNtrJYUC7UE9rlBSaXo_t6zk6X_s9ZB_jz9ZuVxjRvsZXfapl-lCaNmq1BvIffILvlcCMwxwToag"], [16, "QHeMHLRM3wgW8ufVh7UK3ZOOsUYbRIwLkVRkbe7XW6B4nhYkZMfROChZI4Shfmdd6AKjBthtIzXs3iRd7srzjaE"], [16, "5ZV3f0-5cHPNndp8CIJhCblHXXM5bCByJkDDmSqN0t0mh0UOL2D0sPFi10wIxjf5zHdkD96Id-FPQ9jO0XthBw"], [12, "Wm52EDomGtw7KrZpkQzIr4Hgy_nAgKJkaqLMTu5_6wp83utUBFFwUplcjyFV-UjMW9AkmMMAoT9ywsYuNtkvow"], [17, "lGOB2lCS9Vl4_D6c5jxtU033ohbfAXs5kyuLKlU6Djv9SAnPnUfuQ66MuVeB9YQGSqFAP1KF27M0PkAXtfePuw"], [17, "H03dHiahkehM2IYJAmqMUfTtdkbgaSakA17E2wygr6EqQWN6598g9aIPY4MRzamVoBTQS6maOiwlM6F7N8t9rw"], [7, "SobKoVDSYr5na_3CDmf9sSeo7vy_ajD_DkD4Jtxmy698iZv9DAH5zeDy_-i2hiVkjD_-2gfR2eCJttad_7UPbw"], [7, "tqyt6JD0vr7kP8UO4T690PWaPrxoLKCuZyGCd-eOTUU6eKTttYoiMOhFPXkan6HHD1OhBKc2Fmv8Apmn3yPwLo8"], [7, "RZx6admi8uCQC8TV5yA5i7SWzi2FpZdG0g8SX0Fg4xvlW-BD9C4-fvpml497b4-3Jo7aDuun5EJ_kFSmcrq3"], [7, "ueT96ObC09C18TYMrzvvdcgZlowuiIa0UIrzfSXSVUWtgux5P9EEmDGcThPGc_9j5v_BYqOmUBnWvBW3DrIuNIQ"], [6, "Fu-gzQbGZGEaPfIFKYAnBKTMPS3tWdmWbUbd4NYgqzucjSx9v3wN0lGQ9wKZvUW0arM0VX_RBejFlDdFCrgT"]];
+const IOSS=[[1, "PurpleSource211/v4/5f/3e/aa/5f3eaafc-2d02-f42b-ca90-59e80453d5c2/2.png"], [1, "PurpleSource211/v4/45/b3/57/45b35751-1672-d792-7826-c4a7b339ecb5/4.png"], [1, "PurpleSource221/v4/60/54/82/60548267-e83f-4a79-7d11-98ea112a74a1/5.png"], [2, "PurpleSource221/v4/41/7d/80/417d8011-5188-db52-a591-339a4acb3d43/WhatsApp_Image_2025-09-07_at_15.34.49.jpg"], [2, "PurpleSource221/v4/a7/f8/b2/a7f8b217-0c61-b770-626a-c7fb29e4df10/WhatsApp_Image_2025-09-07_at_15.34.49__U00281_U0029.jpg"], [5, "PurpleSource221/v4/2c/cc/02/2ccc02f1-75ac-9813-5295-0f3d2a59253c/Arts_of_Love_Mobile_4.png"], [5, "PurpleSource221/v4/24/fe/f1/24fef100-d2a9-56f2-2f70-c9841db0d05e/Arts_of_Love_Mobile_1.png"], [0, "PurpleSource221/v4/f2/57/c5/f257c5ef-b0f6-d5eb-6d7c-12add54b6ba5/6.9-main-frame-v1-2.png"], [0, "PurpleSource221/v4/5c/85/8d/5c858db8-6195-6099-f4be-a6b78b01c251/6.9-main-frame-v1-5.png"], [3, "PurpleSource211/v4/db/9c/80/db9c80f6-4dae-bafb-ef27-52ccca2050be/WhatsApp_Image_2026-07-07_at_1.18.07_PM.jpg"], [3, "PurpleSource211/v4/01/dd/c3/01ddc380-e2ec-0f9f-5feb-365109e73314/WhatsApp_Image_2026-07-07_at_1.18.07_PM__U00282_U0029.jpg"], [4, "PurpleSource211/v4/2d/3c/cc/2d3ccc6c-07a2-1516-23b3-b29884b98ea2/Copy_of_store_Phone_Screenshots_-_DYO_APP___U00282732_x_2048_px_U0029__U002810_U0029.jpg"], [4, "PurpleSource221/v4/33/77/07/33770796-9dfc-f573-546e-2ec5a14571e9/Copy_of_store_Phone_Screenshots_-_DYO_APP___U00282732_x_2048_px_U0029__U002812_U0029.jpg"]];
+const SHOTS2=PLAYS.map(([a,h])=>({src:shot(h),icon:ico(APPS[a][1],64),name:APPS[a][0]})).concat(IOSS.map(([k,p])=>({src:`${MZ}${p}/600x1300bb.jpg`,icon:iosIco(IOS[k][1]),name:IOS[k][0]})));
+// spread apps out so the same app never sits side by side
+for(let k=SHOTS2.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[SHOTS2[k],SHOTS2[r]]=[SHOTS2[r],SHOTS2[k]];}
+for(let k=1;k<SHOTS2.length;k++){ if(SHOTS2[k].name===SHOTS2[k-1].name){ const m=SHOTS2.findIndex((x,q)=>q>k&&x.name!==SHOTS2[k].name); if(m>0)[SHOTS2[k],SHOTS2[m]]=[SHOTS2[m],SHOTS2[k]]; } }
+const card=x=>`<figure class="sc"><img class="s" loading="lazy" decoding="async" src="${x.src}" alt="${x.name} screen"><figcaption><img src="${x.icon}" alt=""><span dir="auto">${x.name}</span></figcaption></figure>`;
+const h2=Math.ceil(SHOTS2.length/2), A=SHOTS2.slice(0,h2), B=SHOTS2.slice(h2);
+document.getElementById('srow1').innerHTML=A.concat(A).map(card).join('');
+document.getElementById('srow2').innerHTML=B.concat(B).map(card).join('');
 const tile = a => `<div class="tile"><img loading="lazy" decoding="async" src="${a[1]}" alt="${a[0]}" width="76" height="76"><span class="tip" dir="auto">${a[0]}</span></div>`;
 const ALL = APPS.map(a=>[a[0],ico(a[1])]).concat(IOS.map(x=>[x[0],iosIco(x[1],160)]));
 const half = Math.ceil(ALL.length/2);
 const r1 = ALL.slice(0,half), r2 = ALL.slice(half);
 document.getElementById('track1').innerHTML = (r1.map(tile).join('')).repeat(2);
 document.getElementById('track2').innerHTML = (r2.map(tile).join('')).repeat(2);
-
-const layer=document.getElementById('layer'), screen=document.getElementById('screen');
-const cnt=document.getElementById('cnt'), brand=document.getElementById('brandName');
-document.getElementById('total').textContent=String(SEQ.length).padStart(2,'0');
-let cur_i=-1, appNo=1;
-function show(i){
-  if(i===cur_i) return; cur_i=i; const it=SEQ[i];
-  layer.innerHTML=`<img class="shot" src="${it.src}" alt="${it.name} screenshot">`;
-  if(!RM){screen.classList.remove('glitch');void screen.offsetWidth;screen.classList.add('glitch');GL.glitch=Math.min(1,GL.glitch+.45);}
-  cnt.textContent=String(it.n).padStart(2,'0');
-  brand.innerHTML=`<img src="${it.iconUrl}" alt=""><span dir="auto">${it.name}</span>`;
-  Audio_.blip(500+it.n*16);
-}
-// preload
-SEQ.forEach((it,k)=>setTimeout(()=>{new Image().src=it.src;new Image().src=it.iconUrl;},k*60));
-show(0);
-const steps=[...document.querySelectorAll('.step')];
-function setStep(k){steps.forEach((s,i)=>s.classList.toggle('on',i===k));}
 
 /* ---------- hero split ---------- */
 const hn=document.getElementById('heroName');
@@ -661,17 +637,6 @@ function start(){
     gsap.to(hn,{fontVariationSettings:'"wdth" 62',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to(hn,{yPercent:-18,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   }
-
-  // pinned platform sequence
-  ScrollTrigger.create({
-    trigger:'#platform', start:'top top', end:()=>'+='+(innerHeight*4.2),
-    pin:'#pin', scrub:true, anticipatePin:1,
-    onUpdate:self=>{
-      const p=self.progress, i=Math.min(SEQ.length-1,Math.floor(p*SEQ.length));
-      show(i);
-      setStep(i<4?0:(i<10?1:2));
-    }
-  });
 
   // counters
   document.querySelectorAll('.fig').forEach(el=>{
